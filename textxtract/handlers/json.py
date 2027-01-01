@@ -14,6 +14,8 @@ class JSONHandler(FileTypeHandler):
     def extract(self, file_path: Path, config: Optional[dict] = None) -> str:
         try:
             encoding = (config or {}).get("encoding", "utf-8")
+            if encoding.lower().replace("_", "-") in {"utf-8", "utf8"}:
+                encoding = "utf-8-sig"
             with open(file_path, "r", encoding=encoding) as f:
                 data = json.load(f)
                 # Pretty print JSON as text
