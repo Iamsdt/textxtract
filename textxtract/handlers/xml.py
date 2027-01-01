@@ -18,9 +18,10 @@ class XMLHandler(FileTypeHandler):
                 raise ExtractionError(
                     "lxml package is not installed. Install with 'pip install text-extractor[xml]'"
                 )
-            encoding = (config or {}).get("encoding", "utf-8")
-            with open(file_path, "r", encoding=encoding) as f:
-                tree = etree.parse(f)
+            encoding = (config or {}).get("encoding")
+            parser = etree.XMLParser(encoding=encoding)
+            with file_path.open("rb") as f:
+                tree = etree.parse(f, parser)
                 return " ".join(tree.xpath("//text()"))
         except Exception as e:
             raise ExtractionError(f"XML extraction failed: {e}")
