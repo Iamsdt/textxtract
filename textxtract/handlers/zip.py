@@ -56,7 +56,7 @@ class ZIPHandler(FileTypeHandler):
                     file_count += 1
 
                     try:
-                        with zip_file.open(file_info.filename) as source_file:
+                        with zip_file.open(file_info) as source_file:
                             file_bytes = source_file.read()
                             suffix = Path(file_info.filename).suffix.lower()
 
